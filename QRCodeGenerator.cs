@@ -1,8 +1,10 @@
 using ZXing;
 using System.IO;
 
-public class UPIQRCodeGenerator
+namespace TvsRp3230PrinterTest
 {
+    public class UPIQRCodeGenerator
+    {
     /// <summary>
     /// Generates UPI QR Code from payment parameters
     /// </summary>
@@ -97,5 +99,6 @@ public class UPIQRCodeGenerator
             Console.WriteLine($"Error generating QR code image: {ex.Message}");
             return new byte[0];
         }
+    }
     }
 }

@@ -4,8 +4,10 @@ using System.IO.Ports;
 using System.Collections.Generic;
 using System.Linq;
 
-public class PrinterUtility
+namespace TvsRp3230PrinterTest
 {
+    public class PrinterUtility
+    {
     private const string PRINTER_MODEL = "TVS RP 3230";
     private const string PRINTER_NAME_PATTERN = "TVS";
 
@@ -207,5 +209,6 @@ public class PrinterPortInfo
     public override string ToString()
     {
         return $"{PortName} - {(IsPrinterDetected ? "✅ " + EstimatedModel : "⚠️ Unknown Device")}";
+    }
     }
 }

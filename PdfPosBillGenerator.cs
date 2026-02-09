@@ -3,8 +3,10 @@ using System.IO;
 using PdfSharp.Pdf;
 using PdfSharp.Drawing;
 
-public static class PdfPosBillGenerator
+namespace TvsRp3230PrinterTest
 {
+    public static class PdfPosBillGenerator
+    {
     public static string SaveReceiptAsPdf(string receiptText, string fileName = null)
     {
         try
@@ -72,5 +74,6 @@ public static class PdfPosBillGenerator
             Console.WriteLine($"❌ Error generating PDF: {ex.Message}");
             return null;
         }
+    }
     }
 }

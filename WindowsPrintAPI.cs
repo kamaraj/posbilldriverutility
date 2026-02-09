@@ -2,8 +2,10 @@ using System;
 using System.Runtime.InteropServices;
 using System.Text;
 
-public class WindowsPrintAPI
+namespace TvsRp3230PrinterTest
 {
+    public class WindowsPrintAPI
+    {
     [DllImport("winspool.drv", CharSet = CharSet.Ansi)]
     private static extern bool OpenPrinter(string szPrinter, out IntPtr hPrinter, IntPtr pd);
 
@@ -285,5 +287,6 @@ public class WindowsPrintAPI
                 ClosePrinter(hPrinter);
             }
         }
+    }
     }
 }

@@ -7,8 +7,10 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 
-public class TamilBillToImageConverter
+namespace TvsRp3230PrinterTest
 {
+    public class TamilBillToImageConverter
+    {
     private const int PRINTER_WIDTH_PX = 576; // Standard 80mm printer width at 203 DPI
     private const string DEFAULT_TAMIL_FONT = "Nirmala UI";
 
@@ -240,5 +242,6 @@ public class TamilBillToImageConverter
         }
 
         return fullPath;
+    }
     }
 }

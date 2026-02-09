@@ -1,5 +1,7 @@
-public static class EscPosCommands
+namespace TvsRp3230PrinterTest
 {
+    public static class EscPosCommands
+    {
     public const byte ESC = 0x1B;
     public const byte GS = 0x1D;
 
@@ -99,5 +101,6 @@ public static class EscPosCommands
         }
         
         return commands.ToArray();
+    }
     }
 }

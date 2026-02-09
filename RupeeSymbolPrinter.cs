@@ -7,8 +7,10 @@ using System.Linq;
 /// Creates graphical representations of the Rupee symbol (₹)
 /// Supports: Unicode, ESC/POS escape codes, and ASCII alternatives
 /// </summary>
-public class RupeeSymbolPrinter
+namespace TvsRp3230PrinterTest
 {
+    public class RupeeSymbolPrinter
+    {
     /// <summary>
     /// ASCII art version of Rupee symbol (works on any printer)
     /// </summary>
@@ -561,5 +563,6 @@ public class RupeeSymbolPrinter
         commands.AddRange(EscPosCommands.FullCut());
 
         return commands.ToArray();
+    }
     }
 }
