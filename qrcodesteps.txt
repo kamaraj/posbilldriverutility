@@ -1,0 +1,27 @@
+UPI QR Code Parameters
+
+A UPI payment link uses this format:
+
+upi://pay?pa=<UPI_ID>&pn=<NAME>&tr=<TRANSACTION_REF>&tn=<DESCRIPTION>&am=<AMOUNT>&cu=INR
+
+Required Parameters:
+
+pa (Payee Address): UPI ID (e.g., tamil.store.404@upi)
+pn (Payee Name): Merchant name (e.g., Tamilnadu Store)
+am (Amount): Total amount in decimal (e.g., 8315.00)
+cu (Currency): INR for Indian Rupees
+
+Optional Parameters:
+
+tr (Transaction Reference): Unique receipt number
+tn (Transaction Note): Bill description/note
+
+Example UPI String:
+
+upi://pay?pa=tamil.store.404@upi&pn=Tamilnadu Store&tr=TN-001-07022026-1530&tn=Receipt Payment&am=8315.00&cu=INR
+
+To Generate QR Code, you need:
+
+QR Code Library: ZXing.Net NuGet package
+Input: The UPI string above
+Output: A QR code image

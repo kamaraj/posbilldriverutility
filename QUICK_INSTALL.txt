@@ -1,0 +1,160 @@
+# TVS RP 3230 Printer - Quick Installation (5 Steps)
+
+## **Step 1: Connect Hardware (2 min)**
+```
+✓ Power OFF laptop and printer
+✓ Connect USB cable to printer
+✓ Connect USB cable to laptop USB port (not hub)
+✓ Power ON printer (wait for lights to stop blinking)
+✓ Power ON laptop
+```
+
+## **Step 2: Install Driver (5 min)**
+```
+✓ Download driver: https://www.tvsrp.com/support/downloads/
+✓ Look for: TVS-E_POS_Printer_Windows_Driver_v2.x.x.0.exe
+✓ Right-click → Run as Administrator
+✓ Click Next → Install → Restart laptop when done
+```
+
+## **Step 3: Add to Windows (2 min)**
+```
+✓ Press Win + I → Devices → Printers & scanners
+✓ Click "Add a printer or scanner"
+✓ Wait 30 seconds
+✓ Select "TVS-E RP 3230" or "TVS RP 3230 ABW"
+✓ Click "Add device"
+✓ Wait for installation (2-3 minutes)
+```
+
+## **Step 4: Set Correct Port ⚠️ CRITICAL (1 min)**
+```
+This is THE most important step - many printers fail here!
+
+✓ Settings → Devices → Printers & scanners
+✓ Right-click "TVS-E RP 3230" → Printer properties
+✓ Click "Ports" tab
+✓ SELECT: USB001 (NOT "Cloud TCP/IP Port")
+✓ Click "Apply" → "OK"
+```
+
+**PowerShell Method (for advanced users):**
+```powershell
+Get-Printer -Name "TVS-E RP 3230" | Set-Printer -PortName "USB001"
+```
+
+## **Step 5: Test Printer (2 min)**
+```
+✓ Right-click "TVS-E RP 3230" → Printer properties
+✓ Click "Print Test Page"
+✓ Verify receipt prints and cuts
+✓ Check text is readable
+```
+
+---
+
+## **Total Time: ~15 minutes**
+
+---
+
+## **If Printer Shows "Offline" or "Not Detected"**
+
+### **Fix #1: Restart (Most Common)**
+```powershell
+# PowerShell (as Administrator):
+Restart-Service -Name spooler -Force
+```
+
+### **Fix #2: Check Port**
+```powershell
+# Verify correct port is set:
+Get-Printer -Name "TVS-E RP 3230" | Format-List PortName
+
+# Should show: PortName : USB001
+# If shows "Cloud TCP/IP Port", fix it:
+Get-Printer -Name "TVS-E RP 3230" | Set-Printer -PortName "USB001"
+```
+
+### **Fix #3: Clear Print Queue**
+```powershell
+# Clear stuck jobs:
+Get-PrintJob -PrinterName "TVS-E RP 3230" | Remove-PrintJob -ErrorAction SilentlyContinue
+Restart-Service -Name spooler -Force
+```
+
+### **Fix #4: Hardware Check**
+```
+✓ Disconnect USB cable
+✓ Wait 10 seconds
+✓ Reconnect firmly
+✓ Check Device Manager (Win + X) - should show USB device
+```
+
+---
+
+## **Common Issues**
+
+| Issue | Solution |
+|---|---|
+| **Can't find driver** | Download from https://www.tvsrp.com/support/downloads/ |
+| **Won't print** | CHECK PORT IS USB001 (NOT CLOUD TCP/IP) |
+| **Shows Offline** | Restart Print Spooler: `Restart-Service -Name spooler -Force` |
+| **Paper not cutting** | Clean cutter blade, check if cuts are enabled in driver |
+| **Slow printing** | Update driver, clean thermal head |
+| **Garbled text** | Use direct USB (not hub), replace USB cable |
+| **Got cloud port instead of USB** | Use Quick Install Step 4 to change port |
+
+---
+
+## **Verification**
+
+Run this to confirm setup is correct:
+
+```powershell
+$p = Get-Printer -Name "TVS-E RP 3230"
+Write-Host "✓ Printer: $($p.Name)"
+Write-Host "✓ Port: $($p.PortName) (must be USB001)"
+Write-Host "✓ Status: $($p.PrinterStatus) (must be Normal)"
+Write-Host "✓ Driver: $($p.DriverName)"
+```
+
+**Correct output:**
+```
+✓ Printer: TVS-E RP 3230
+✓ Port: USB001 (must be USB001)
+✓ Status: Normal (must be Normal)
+✓ Driver: TVS-E RP 3230 ABW
+```
+
+---
+
+## **Need Help?**
+
+- **Full guide:** See `PRINTER_INSTALLATION_GUIDE.md`
+- **TVS Support:** https://www.tvsrp.com/support/
+- **Driver:** https://www.tvsrp.com/support/downloads/
+- **Port stuck on Cloud TCP/IP?** See "Fix #2" above
+
+---
+
+**Key Reminder:** 
+- ✅ USB001 port = SUCCESS
+- ❌ Cloud TCP/IP port = WON'T PRINT LOCALLY
+
+Choose USB001!
+
+
+## wifi mode: station
+##wifi ssid : TC
+##wifi password : 12345678
+##wifi auth : WEP
+##WIFI DHCP: enabled
+##wifi status: Disconnect
+##
+##
+##
+##
+##
+##
+##
+##

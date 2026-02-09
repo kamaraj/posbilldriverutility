@@ -1,0 +1,26 @@
+# Visual Studio
+.vs/
+.vscode/
+bin/
+obj/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build Results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleasePublic/
+
+# Dotnet
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Other
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
